@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jocelyn del Pilar - Portafolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+    
+    
+    /* --- ESTILO MODERNO PARA SECCIÓN “¿LISTO PARA CREAR ALGO INCREÍBLE?” SIN FONDO AZUL --- */
+
+/* Animación de título y formulario */
+section.fadeInUp:last-of-type h2 {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: ctaTitle 0.8s ease-out forwards;
+    animation-delay: 0.3s;
+}
+
+section.fadeInUp:last-of-type form {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: ctaForm 0.8s ease-out forwards;
+    animation-delay: 0.6s;
+}
+
+@keyframes ctaTitle {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ctaForm {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Botón destacado y hover glow */
+section.fadeInUp:last-of-type button {
+    background: #0078ff;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 15px 30px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+section.fadeInUp:last-of-type button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(38, 111, 195, 0.5);
+}
+
+/* Inputs y textarea modernos */
+section.fadeInUp:last-of-type form input,
+section.fadeInUp:last-of-type form textarea {
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    padding: 12px;
+    background: #fff;
+    color: #262626;
+    transition: all 0.3s ease;
+}
+
+section.fadeInUp:last-of-type form input:focus,
+section.fadeInUp:last-of-type form textarea:focus {
+    border-color: #0078ff;
+    outline: none;
+}
+    /* --- ESTILO MODERNO PARA PROYECTOS DESTACADOS --- */
+.project-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    position: relative;
+    perspective: 1000px; /* efecto 3D */
+}
+
+/* Hover: eleva, zoom y sombra */
+.project-card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+/* Overlay azul tenue */
+.project-card::after {
+    content: '';
+    position: absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,120,255,0.1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 15px;
+}
+
+.project-card:hover::after {
+    opacity: 1;
+}
+
+/* Imagen con efecto 3D y zoom */
+.project-card img {
+    width:100%;
+    display:block;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.05) rotateX(2deg) rotateY(2deg);
+}
+
+/* Título y descripción animados */
+.project-card p,
+.project-card a {
+    transform: translateY(10px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.project-card:hover p,
+.project-card:hover a {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Botón/Link animado */
+.project-card a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.project-card a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #0078ff;
+    transition: width 0.3s ease;
+}
+
+.project-card a:hover::after { width: 100%; }
+.project-card a:hover { color: #0078ff; }
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Montserrat',sans-serif;line-height:1.6;background:#f0f8ff;color:#262626;overflow-x:hidden;scroll-behavior:smooth;}
+a{text-decoration:none;color:#4fadfe;transition:0.3s;}
+a:hover{color:#ffffff;}
+
+
+/* HEADER */
+header{
+    background-image: url(images/llll.png);
+    background-position: center;
+    background-size: cover;
+     background-repeat:no-repeat;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+    animation:fadeIn 1s ease forwards;
+    text-align:center;
+    padding:80px 20px 60px;
+    animation:fadeIn 1s ease forwards;
+    
+}
+
+header h1{font-family:'Playfair Display',serif;font-size:3em;margin-bottom:10px;color:#02589fcb;}
+header p.slogan{font-style:italic; font-size:1.2em; color:#60a4f2; margin-bottom:15px;}
+header p.contact{font-size:1.1em;margin-bottom:10px;}
+.btn{display:inline-block;padding:10px 20px;background:#41acf9;color:#fff;border-radius:5px;font-weight:600;transition:0.3s;margin:5px;}
+.btn:hover{background:#f6f8fa;}
+
+/* SECCIONES */
+section{
+    max-width:1000px;
+    margin:50px auto;
+    padding:0 20px;
+    opacity:0;
+    transform:translateY(30px);
+}
+section h2{
+    font-family:'Playfair Display',serif;
+    font-size:1.8em;
+    margin-bottom:15px;
+    border-bottom:3px solid #3682c5;
+    padding-bottom:5px;
+    color:#5093d2;
+}
+
+/* GRID DE PROYECTOS */
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+.project-card{
+    border:1px solid #cce4f6;
+    border-radius:10px;
+    overflow:hidden;
+    transition: transform 0.5s, box-shadow 0.5s;
+    background:#fff;
+    cursor:pointer;
+}
+.project-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(255, 255, 255, 0.849);
+}
+.project-card img{
+    width:100%;
+    display:block;
+    transition:transform 0.5s;
+}
+.project-card:hover img{transform:scale(1.05);}
+.project-card p{padding:10px;font-size:0.95em;}
+.project-card a{display:inline-block;margin:10px;color:#116ab3;font-weight:600;}
+
+/* FORMULARIO CONTACTO */
+form{display:flex;flex-direction:column;gap:15px;margin-top:20px;}
+form input, form textarea{padding:10px;border:1px solid #ccc;border-radius:5px;font-size:1em;}
+form button{width:150px;padding:10px;background:#2e89f9;color:#ebebeb;border:none;border-radius:5px;font-weight:600;cursor:pointer;transition:0.3s;}
+form button:hover{background:#5da3f3;}
+
+/* FOOTER */
+footer{text-align:center;padding:40px 20px;background:#8bc7f6;margin-top:50px;font-size:0.9em;}
+
+/* ANIMACIONES */
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.fadeInUp{opacity:0;transform:translateY(30px);transition: all 0.8s ease-out;}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    header h1{font-size:2.2em;}
+    section h2{font-size:1.5em;}
+}
+
+</style>
+</head>
+<body>
+    <!-- Animación de entrada profesional sin tocar nada más -->
+<style>
+/* Contenedor de animación de entrada */
+#page-entry-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffffff; /* puedes cambiar a otro color o degradado */
+    z-index: 9999;
+    opacity: 1;
+    transform: scale(1.05);
+    transition: opacity 1s ease, transform 1s ease;
+    pointer-events: none; /* deja interactuar la página aunque esté arriba */
+}
+</style>
+
+<div id="page-entry-overlay"></div>
+
+<script>
+window.addEventListener('load', () => {
+    const overlay = document.getElementById('page-entry-overlay');
+    // Le damos un breve retraso para que la animación sea más elegante
+    setTimeout(() => {
+        overlay.style.opacity = '0';
+        overlay.style.transform = 'scale(1)';
+        // Lo eliminamos del DOM después de la transición
+        setTimeout(() => overlay.remove(), 1000);
+    }, 100); // retraso mínimo para transición
+});
+</script>
+    <!-- Coloca esto al final del <body> de tu HTML -->
+<canvas id="particle-canvas"></canvas>
+
+<style>
+  /* Hacemos que el canvas cubra toda la pantalla y quede detrás */
+  #particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Permite clics sobre el contenido */
+    z-index: -1; /* Mantiene el canvas detrás del contenido */
+    background: #ffffff; /* Fondo blanco */
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+
+  let particlesArray = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  // Crear partículas
+  class Particle {
+    constructor() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random() * 3 + 1;
+      this.speedX = (Math.random() - 0.5) * 1.5;
+      this.speedY = (Math.random() - 0.5) * 1.5;
+    }
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+      // Reaparecen al salir de la pantalla
+      if (this.x > canvas.width) this.x = 0;
+      if (this.x < 0) this.x = canvas.width;
+      if (this.y > canvas.height) this.y = 0;
+      if (this.y < 0) this.y = canvas.height;
+    }
+    draw() {
+      // Partículas azul brillante
+      ctx.fillStyle = 'rgba(0, 120, 255, 0.8)';
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function initParticles(count = 100) {
+    particlesArray = [];
+    for (let i = 0; i < count; i++) {
+      particlesArray.push(new Particle());
+    }
+  }
+  initParticles();
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let particle of particlesArray) {
+      particle.update();
+      particle.draw();
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+  
+</script>
+
+<header>
+<h1>Diseñadora Gráfica Jr.</h1>
+<p class="contact"> <strong>| CDMX, Álvaro Obregón | +52 55 7372 7142 |</strong>
+</p>
+<p>
+    <a class="btn" href="https://www.behance.net/yourprofile" target="_blank">PORTAFOLIO</a>
+</p>
+</header>
+
+<section class="fadeInUp">
+<h2>¡HOLA!</h2>
+<p>Soy Jocelyn, diseñadora y creadora de contenido digital con pasión por el diseño web. Combino creatividad, color y movimiento para transformar ideas en experiencias visuales que conectan y comunican.</p>
+<br>
+<p>Desde Illustrator y Photoshop, hasta Blender, Premiere y herramientas web como HTML y CSS, manejo todas las herramientas necesarias para crear proyectos completos.</p>
+</section>
+
+<section class="fadeInUp">
+<h2>Mi arte a tu servicio </h2> 
+<ul>
+<li>Diseño gráfico y branding</li>
+<li>Logotipos</li>
+<li>Edición de video y motion graphics</li>
+<li>Animación 3D y multimedia</li>
+<li>Diseño y desarrollo de páginas web</li>
+<li>Consultoría creativa y visual para marcas</li>
+</ul>
+</ul>
+<br>
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScyQpm5VZZ0Bbq2wgEkUhzzMa2YKUUtmfl1r4wpNWR1N-eieg/viewform?usp=dialog" target="_blank">CREA CONMIGO</a>
+</div>
+
+<section class="fadeInUp">
+<h2>Proyectos destacados</h2>
+<div class="projects">
+<div class="project-card">
+<img src="images/GTF.png" alt="Grupo Textil Fernández">
+<p>Colaboré con una textilería en el desarrollo de su imagen visual y diseño gráfico en distintas áreas.</p>
+<a href="https://www.behance.net/yourprofile" target="_blank">Ver Proyecto</a>
+</div>
+<div class="project-card">
+<img src="images/Video.jpeg"alt="LDI">
+<p>Realice animación y edición de video para redes sociales, creando contenido dinámico y atractivo.</p>
+<a href="https://www.behance.net/yourprofile" target="_blank">Ver Proyecto</a>
+</div>
+<div class="project-card">
+<img src="images/GROSEROS.png"alt="Groseros">
+<p>Me desempeñé en el area de diseño para una empresa delivery de comida rápida, desarrollando identidad visual y elementos graficos para optimizar la experiencia del cliente.</p>
+<a href="https://www.behance.net/yourprofile" target="_blank">Ver Proyecto</a>
+</div>
+</div>
+</section>
+
+<section class="fadeInUp">
+<h2>¿Listo para crear algo increíble?</h2>
+<form action="https://formspree.io/f/yourformid" method="POST">
+<input type="text" name="name" placeholder="Tu nombre" required>
+<input type="email" name="email" placeholder="Tu correo" required>
+<textarea name="message" rows="5" placeholder="Tu mensaje" required></textarea>
+<button type="submit">Enviar</button>
+</form>
+</section>
+
+<footer>
+<p class="slogan">Creatividad, color y movimiento al servicio de tu marca.</p>
+&copy; 2026 Jocelyn del Pilar |  <a href="https://wa.me/525573727142" target="_blank" rel="noopener noreferrer">
+  Contactame ☺
+
+
+</footer>
+
+
+
+<script>
+// Animación scroll
+const sections = document.querySelectorAll('.fadeInUp');
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+    if(entry.isIntersecting){
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = 'translateY(0)';
+    }
+});
+},{threshold:0.2});
+
+sections.forEach(section => observer.observe(section));
+</script>
+<!-- Cursor neón pequeño con partículas -->
+<style>
+/* Cursor tipo neón más pequeño */
+#custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    background: rgba(95, 166, 252, 0.9);
+    border: 1.5px solid #1f88cf;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: transform 0.05s ease;
+    z-index: 9999;
+    mix-blend-mode: difference;
+}
+
+/* Partículas pequeñas del cursor */
+.cursor-particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: #3c84c7;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    opacity: 0.7;
+    animation: particleMove 0.5s forwards;
+    z-index: 9998;
+}
+
+@keyframes particleMove {
+    to {
+        transform: translate(-50%, -50%) translateY(-15px);
+        opacity: 0;
+    }
+}
+</style>
+
+<script>
+const cursor = document.createElement('div');
+cursor.id = 'custom-cursor';
+document.body.appendChild(cursor);
+document.body.style.cursor = 'none';
+
+document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+
+    const particle = document.createElement('div');
+    particle.classList.add('cursor-particle');
+    particle.style.left = e.clientX + 'px';
+    particle.style.top = e.clientY + 'px';
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 500);
+});
+</script>
+<!-- Animación avanzada de entrada de la página 2026 -->
+<style>
+/* --- Animación avanzada de entrada 2026 --- */
+
+/* Inicial: todo transparente y desplazado */
+header, section, footer {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Animación secuencial al cargar */
+header.loaded {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s;
+}
+
+section.loaded:nth-of-type(1) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.4s;
+}
+
+section.loaded:nth-of-type(2) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.6s;
+}
+
+section.loaded:nth-of-type(3) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.8s;
+}
+
+section.loaded:nth-of-type(4) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 1s;
+}
+
+footer.loaded {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 1.2s;
+}
+</style>
+
+<script>
+window.addEventListener('load', () => {
+    // Agregar clase loaded al header
+    const header = document.querySelector('header');
+    if(header) header.classList.add('loaded');
+
+    // Agregar clase loaded a todas las secciones
+    const sections = document.querySelectorAll('section');
+    sections.forEach(section => section.classList.add('loaded'));
+
+    // Agregar clase loaded al footer
+    const footer = document.querySelector('footer');
+    if(footer) footer.classList.add('loaded');
+});
+</script>
+</body>
+</html>
